@@ -14,7 +14,19 @@ spec:
     spec:
       containers:
       - name: devops
-        image: devops-app:1.0
+        image: ranjithdocker3/devops-app:2.0
         ports:
         - containerPort: 3000
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 2
+          periodSeconds: 5
 

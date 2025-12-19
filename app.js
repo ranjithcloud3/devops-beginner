@@ -1,6 +1,14 @@
 const http = require("http");
 
-http.createServer((req, res) => {
-  res.end("Hello DevOps – Version 2 🔥");
-}).listen(3000);
+const server = http.createServer((req, res) => {
+  if (req.url === "/health") {
+    res.writeHead(200);
+    res.end("OK");
+  } else {
+    res.writeHead(200);
+    res.end("Hello DevOps – Version 2 🔥");
+  }
+});
+
+server.listen(3000, () => console.log("Server running on port 3000"));
 
