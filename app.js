@@ -6,7 +6,7 @@ const server = http.createServer((req, res) => {
     res.end("OK");
   } else {
     res.writeHead(200);
-    res.end("Hello DevOps – Version 2 🔥");
+    res.end("Hello DevOps – Version 3 🔥");
   }
 });
 
